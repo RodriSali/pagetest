@@ -1,0 +1,920 @@
+/* ==========================================================================
+   SISTEMA DE DISEÑO - CONECTA EMPLEO
+   Regla de color 60-30-10 y cumplimiento de contraste mínimo 4.5:1
+   - 60% Dominante: Blanco #FFFFFF y Gris claro #F5F7FA (fondos)
+   - 30% Secundario: Azul oscuro #1F3A5F (barra superior, títulos, botones secundarios)
+   - 10% Acento: Naranja #F28C28 (solo botones de acción principal e indicadores clave)
+   ========================================================================== */
+
+:root {
+  /* Paleta 60-30-10 */
+  --color-blanco: #FFFFFF;
+  --color-fondo: #F5F7FA;
+  --color-secundario: #1F3A5F;
+  --color-secundario-hover: #162B47;
+  --color-acento: #F28C28;
+  --color-acento-hover: #DC7814;
+
+  /* Texto y estados con contraste >= 4.5:1 */
+  --color-texto: #1b2430;
+  --color-texto-suave: #4A5568;
+  --color-borde: #CBD5E1;
+
+  /* Componentes de IA (constancia visual) */
+  --color-ia-fondo: #FFF8EE;
+  --color-ia-borde: #F28C28;
+
+  /* Estados semánticos */
+  --color-exito-fondo: #E8F5E9;
+  --color-exito-borde: #2E7D32;
+  --color-exito-texto: #1B5E20;
+  --color-alerta-rojo: #B71C1C;
+  --color-alerta-fondo: #FFEBEE;
+
+  /* Dimensiones */
+  --ancho-maximo: 1200px;
+  --radio-borde: 8px;
+}
+
+/* Reset y base accesible */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==========================================================================
+   CONSTANCIA: BARRA SUPERIOR Y PIE DE PÁGINA
+   ========================================================================== */
+
+.contenedor-ancho {
+  width: 100%;
+  max-width: var(--ancho-maximo);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.barra-superior {
+  background-color: var(--color-secundario);
+  color: var(--color-blanco);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.barra-contenido {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 68px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.logo {
+  color: var(--color-blanco);
+  text-decoration: none;
+  font-size: 1.35rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 4px;
+}
+
+.nav-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 24px;
+}
+
+.nav-enlace {
+  color: var(--color-blanco);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 20px 6px 16px;
+  display: inline-block;
+  border-bottom: 4px solid transparent;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.nav-enlace:hover {
+  border-bottom-color: rgba(242, 140, 40, 0.65);
+}
+
+/* Página actual resaltada con línea naranja inferior */
+.nav-enlace.activo {
+  border-bottom-color: var(--color-acento);
+}
+
+.pie-pagina {
+  margin-top: auto;
+  background-color: var(--color-blanco);
+  border-top: 1px solid var(--color-borde);
+  padding: 20px 0;
+  text-align: center;
+}
+
+.pie-contenido a {
+  color: var(--color-secundario);
+  text-decoration: none;
+  font-weight: 600;
+  padding: 4px 6px;
+}
+
+.pie-contenido a:hover {
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   USABILIDAD Y ACCESIBILIDAD: ESTADOS FOCUS Y HOVER VISIBLES
+   ========================================================================== */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--color-secundario);
+  outline-offset: 2px;
+}
+
+.barra-superior a:focus-visible {
+  outline-color: var(--color-acento);
+}
+
+/* ==========================================================================
+   CONSTANCIA: BOTONES PRINCIPALES (NARANJAS) Y SECUNDARIOS (BORDE AZUL)
+   ========================================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  padding: 10px 18px;
+  border-radius: var(--radio-borde);
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+/* Botón principal: fondo #F28C28 con texto #1b2430 (contraste 7.9:1 > 4.5:1) */
+.btn-principal {
+  background-color: var(--color-acento);
+  color: var(--color-texto);
+  border: 2px solid var(--color-acento);
+}
+
+.btn-principal:hover:not(:disabled) {
+  background-color: var(--color-acento-hover);
+  border-color: var(--color-acento-hover);
+}
+
+.btn-principal:disabled {
+  background-color: var(--color-exito-fondo);
+  border-color: var(--color-exito-borde);
+  color: var(--color-exito-texto);
+  cursor: default;
+}
+
+/* Botón secundario: borde azul y fondo blanco (contraste 11.4:1 > 4.5:1) */
+.btn-secundario {
+  background-color: var(--color-blanco);
+  color: var(--color-secundario);
+  border: 2px solid var(--color-secundario);
+}
+
+.btn-secundario:hover:not(:disabled) {
+  background-color: #EDF2F7;
+}
+
+.btn-bloque {
+  width: 100%;
+}
+
+.btn-grande {
+  padding: 13px 24px;
+  font-size: 1rem;
+}
+
+/* ==========================================================================
+   CONSTANCIA: COMPONENTES DE INTELIGENCIA ARTIFICIAL (IA)
+   Borde naranja punteado, fondo crema claro y etiqueta "IA" visible
+   ========================================================================== */
+
+.caja-ia {
+  background-color: var(--color-ia-fondo);
+  border: 2px dashed var(--color-ia-borde);
+  border-radius: var(--radio-borde);
+  padding: 18px 20px;
+  margin-bottom: 22px;
+}
+
+.caja-ia-cabecera {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.etiqueta-ia {
+  display: inline-block;
+  background-color: var(--color-acento);
+  color: var(--color-texto);
+  font-weight: 800;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  padding: 3px 9px;
+  border-radius: 4px;
+  border: 1px solid var(--color-texto);
+}
+
+.titulo-ia {
+  margin: 0;
+  font-size: 1.15rem;
+  color: var(--color-secundario);
+}
+
+.texto-ia {
+  margin: 0 0 14px;
+}
+
+.acciones-ia {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.panel-desplegable {
+  margin-top: 14px;
+  padding: 12px 14px;
+  background-color: var(--color-blanco);
+  border: 1px solid var(--color-borde);
+  border-radius: 6px;
+}
+
+.lista-intereses {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+
+/* ==========================================================================
+   ESTRUCTURA GENERAL Y TIPOGRAFÍA
+   ========================================================================== */
+
+.contenido-principal {
+  padding-top: 24px;
+  padding-bottom: 40px;
+  flex: 1;
+}
+
+.titulo-pagina {
+  margin: 0 0 16px;
+  font-size: 1.65rem;
+  color: var(--color-secundario);
+}
+
+.titulo-seccion {
+  margin: 0 0 14px;
+  font-size: 1.2rem;
+  color: var(--color-secundario);
+}
+
+.oculto {
+  display: none !important;
+}
+
+/* ==========================================================================
+   PANTALLA 1: ESTUDIANTES Y RECIÉN EGRESADOS
+   ========================================================================== */
+
+.layout-dos-columnas {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.panel-filtros {
+  background-color: var(--color-blanco);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-borde);
+  padding: 20px;
+}
+
+.campo-grupo {
+  margin-bottom: 16px;
+}
+
+.etiqueta-campo {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--color-texto);
+}
+
+.control-entrada {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: var(--color-texto);
+  background-color: var(--color-blanco);
+  border: 1px solid #94A3B8;
+  border-radius: 6px;
+}
+
+.control-grande {
+  padding: 13px 14px;
+  font-size: 1rem;
+}
+
+.grupo-opciones {
+  border: none;
+  padding: 0;
+  margin: 0 0 16px;
+}
+
+.opcion-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+
+.opcion-check input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--color-secundario);
+}
+
+.enlace-preferencias-contenedor {
+  margin-top: 14px;
+  text-align: center;
+}
+
+.enlace-accion {
+  color: var(--color-secundario);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.ruta-navegacion {
+  font-size: 0.9rem;
+  color: var(--color-texto-suave);
+  margin-bottom: 8px;
+}
+
+.buscador-principal {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+  background-color: var(--color-blanco);
+  padding: 16px;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-borde);
+  margin-bottom: 20px;
+}
+
+.buscador-campo {
+  flex: 1;
+}
+
+.lista-tarjetas {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.tarjeta-oferta {
+  background-color: var(--color-blanco);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-borde);
+  padding: 20px;
+}
+
+.tarjeta-cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.insignia-recomendado {
+  display: inline-block;
+  background-color: #E2E8F0;
+  color: var(--color-secundario);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 4px;
+  margin-bottom: 6px;
+}
+
+.tarjeta-titulo {
+  margin: 0 0 4px;
+  font-size: 1.2rem;
+  color: var(--color-secundario);
+}
+
+.tarjeta-empresa {
+  margin: 0;
+  font-weight: 600;
+  color: var(--color-texto-suave);
+}
+
+.etiqueta-modalidad {
+  background-color: var(--color-fondo);
+  border: 1px solid var(--color-secundario);
+  color: var(--color-secundario);
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.tarjeta-detalles {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 0.95rem;
+}
+
+.tarjeta-acciones {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.enlace-descartar {
+  margin-left: auto;
+  color: var(--color-texto-suave);
+  font-size: 0.9rem;
+  text-decoration: underline;
+}
+
+.enlace-descartar:hover {
+  color: var(--color-alerta-rojo);
+}
+
+.mensaje-postulacion {
+  margin-top: 14px;
+  padding: 12px 14px;
+  background-color: var(--color-exito-fondo);
+  border: 1px solid var(--color-exito-borde);
+  color: var(--color-exito-texto);
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.alerta-info {
+  padding: 16px;
+  background-color: var(--color-blanco);
+  border: 1px solid var(--color-secundario);
+  border-radius: var(--radio-borde);
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   PANTALLA 2: PROFESIONALES CON EXPERIENCIA
+   ========================================================================== */
+
+.layout-profesionales {
+  display: grid;
+  grid-template-columns: 1fr 330px;
+  gap: 24px;
+  align-items: start;
+}
+
+.bloque-card {
+  background-color: var(--color-blanco);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-borde);
+  padding: 20px;
+  margin-bottom: 22px;
+}
+
+.cabecera-comparador {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.cabecera-comparador .titulo-pagina {
+  margin-bottom: 0;
+}
+
+.control-quitar-oferta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+}
+
+.tabla-responsiva {
+  overflow-x: auto;
+}
+
+.tabla-comparacion {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.tabla-comparacion th,
+.tabla-comparacion td {
+  border: 1px solid var(--color-borde);
+  padding: 12px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.tabla-comparacion thead th {
+  background-color: var(--color-secundario);
+  color: var(--color-blanco);
+}
+
+.tabla-comparacion tbody th {
+  background-color: var(--color-fondo);
+  color: var(--color-secundario);
+  width: 130px;
+}
+
+.lista-requisitos {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.requisito-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background-color: var(--color-fondo);
+}
+
+.icono-estado {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.icono-estado.verde {
+  background-color: var(--color-exito-fondo);
+  color: var(--color-exito-texto);
+  border: 1px solid var(--color-exito-borde);
+}
+
+.icono-estado.rojo {
+  background-color: var(--color-alerta-fondo);
+  color: var(--color-alerta-rojo);
+  border: 1px solid var(--color-alerta-rojo);
+}
+
+.texto-decision {
+  margin: 0 0 16px;
+  font-size: 1.05rem;
+  color: var(--color-secundario);
+}
+
+.grupo-botones-verificador {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.progreso-contenedor {
+  margin-bottom: 18px;
+}
+
+.progreso-etiqueta {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  font-size: 0.95rem;
+}
+
+.barra-progreso-fondo {
+  width: 100%;
+  height: 12px;
+  background-color: #E2E8F0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.barra-progreso-relleno {
+  height: 100%;
+  background-color: var(--color-secundario);
+}
+
+.linea-etapas {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.etapa {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--color-borde);
+}
+
+.etapa.completada {
+  background-color: var(--color-exito-fondo);
+  border-color: var(--color-exito-borde);
+}
+
+.etapa.pendiente {
+  background-color: var(--color-fondo);
+}
+
+.etapa-marca {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  background-color: var(--color-secundario);
+  color: var(--color-blanco);
+}
+
+.etapa.pendiente .etapa-marca {
+  background-color: var(--color-blanco);
+  color: var(--color-secundario);
+  border: 2px solid var(--color-secundario);
+}
+
+.etapa-detalle {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--color-texto-suave);
+}
+
+.porcentaje-compatibilidad {
+  font-size: 1.35rem;
+  margin: 0 0 12px;
+  color: var(--color-secundario);
+}
+
+.lista-sectores {
+  margin: 0 0 16px;
+  padding-left: 20px;
+}
+
+.acciones-ia-columna {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ==========================================================================
+   PANTALLA 3: ACCESIBLE (DIFICULTADES VISUALES O POCA EXPERIENCIA DIGITAL)
+   ========================================================================== */
+
+.layout-accesible {
+  max-width: 900px;
+}
+
+/* DISEÑO INCLUSIVO: Todos los botones con altura mínima 48px y bordes visibles */
+.pagina-accesible .btn,
+.btn-accesible {
+  min-height: 48px;
+  border-width: 2px;
+  border-style: solid;
+  font-size: 1.05rem;
+  padding: 12px 20px;
+}
+
+.barra-accesibilidad {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  background-color: var(--color-blanco);
+  border: 2px solid var(--color-secundario);
+  border-radius: var(--radio-borde);
+  padding: 14px;
+  margin-bottom: 24px;
+}
+
+.grupo-tamano-texto {
+  display: flex;
+  gap: 8px;
+}
+
+.bloque-busqueda-accesible {
+  background-color: var(--color-blanco);
+  border: 2px solid var(--color-borde);
+  border-radius: var(--radio-borde);
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.titulo-muy-grande {
+  margin: 0 0 16px;
+  font-size: 2.2rem;
+  color: var(--color-secundario);
+  line-height: 1.2;
+}
+
+.etiqueta-grande {
+  display: block;
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.fila-busqueda-accesible {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.input-muy-grande {
+  flex: 1;
+  min-width: 240px;
+  min-height: 54px;
+  font-size: 1.15rem;
+  border: 2px solid var(--color-secundario);
+}
+
+.btn-microfono {
+  min-height: 54px;
+  font-size: 1.1rem;
+  border-color: var(--color-texto);
+}
+
+.texto-voz-entendido {
+  font-size: 1.25rem;
+  margin: 8px 0 16px;
+}
+
+.acciones-voz,
+.acciones-resultado-accesible,
+.acciones-recordatorio {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.tarjeta-accesible {
+  border: 2px solid var(--color-secundario);
+  margin-bottom: 24px;
+}
+
+.texto-vence-rojo {
+  display: inline-block;
+  color: var(--color-alerta-rojo);
+  background-color: var(--color-alerta-fondo);
+  border: 1px solid var(--color-alerta-rojo);
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 4px;
+  margin-bottom: 8px;
+}
+
+.titulo-resultado-grande {
+  margin: 0 0 6px;
+  font-size: 1.65rem;
+  color: var(--color-secundario);
+}
+
+.empresa-grande,
+.salario-grande,
+.texto-recordatorio {
+  font-size: 1.15rem;
+  margin: 0 0 14px;
+}
+
+.bloque-recordatorio {
+  background-color: var(--color-blanco);
+  border: 2px solid var(--color-secundario);
+  border-radius: var(--radio-borde);
+  padding: 20px;
+}
+
+/* MODO ALTO CONTRASTE (Fondo negro #000000 con texto amarillo #FFFF00) */
+body.alto-contraste,
+body.alto-contraste .barra-superior,
+body.alto-contraste .pie-pagina,
+body.alto-contraste .barra-accesibilidad,
+body.alto-contraste .bloque-busqueda-accesible,
+body.alto-contraste .tarjeta-oferta,
+body.alto-contraste .bloque-recordatorio,
+body.alto-contraste .caja-ia,
+body.alto-contraste .control-entrada,
+body.alto-contraste .mensaje-postulacion {
+  background-color: #000000 !important;
+  color: #FFFF00 !important;
+  border-color: #FFFF00 !important;
+}
+
+body.alto-contraste h1,
+body.alto-contraste h2,
+body.alto-contraste a,
+body.alto-contraste span,
+body.alto-contraste p,
+body.alto-contraste strong,
+body.alto-contraste label {
+  color: #FFFF00 !important;
+}
+
+body.alto-contraste .btn-secundario {
+  background-color: #000000 !important;
+  color: #FFFF00 !important;
+  border: 2px solid #FFFF00 !important;
+}
+
+body.alto-contraste .btn-principal,
+body.alto-contraste .etiqueta-ia {
+  background-color: #FFFF00 !important;
+  color: #000000 !important;
+  border: 2px solid #FFFF00 !important;
+}
+
+body.alto-contraste .btn-principal span {
+  color: #000000 !important;
+}
+
+body.alto-contraste a:focus-visible,
+body.alto-contraste button:focus-visible,
+body.alto-contraste input:focus-visible {
+  outline: 3px solid #FFFF00 !important;
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN
+   ========================================================================== */
+
+@media (max-width: 900px) {
+  .layout-dos-columnas,
+  .layout-profesionales {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .buscador-principal {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .enlace-descartar {
+    margin-left: 0;
+  }
+
+  .titulo-muy-grande {
+    font-size: 1.75rem;
+  }
+}

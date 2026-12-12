@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conecta Empleo · Estudiantes y Recién Egresados</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- =====================================================================
+       PRINCIPIOS DE HCI APLICADOS EN ESTA PÁGINA (Pantalla 1: Estudiantes)
+       - Arquitectura de información:
+         * Navegación enfocada: barra superior con 3 perfiles y ruta "Inicio > Ofertas".
+         * Opciones: filtros agrupados por área, modalidad y experiencia.
+         * Divulgación progresiva: detalles de IA ocultos hasta pulsar "¿Por qué me recomiendan?" o "Ajustar preferencias".
+       - Usabilidad:
+         * Visibilidad del estado del sistema: confirmación verde con fecha/hora y cambio a "Enviado ✓".
+         * Reconocer antes que recordar: etiquetas visibles en todos los controles e insignia "IA".
+         * Prevención de errores: deshabilitación del botón tras postular para evitar envíos duplicados.
+       - Diseño inclusivo:
+         * Agregar valor: asistente de IA adaptado a quienes buscan su primera experiencia.
+       - Diseño de interacción:
+         * Constancia: paleta 60-30-10, botones naranjas principales y secundarios con borde azul.
+         * Autonomía: opción "No me interesa" para descartar ofertas y control sobre preferencias.
+       ===================================================================== -->
+
+  <!-- CONSTANCIA: Barra superior común a las 3 páginas -->
+  <header class="barra-superior">
+    <div class="contenedor-ancho barra-contenido">
+      <a href="index.html" class="logo" aria-label="Conecta Empleo - Ir al inicio">
+        <span aria-hidden="true">💼</span> Conecta Empleo
+      </a>
+      <!-- ARQUITECTURA DE INFORMACIÓN: Navegación enfocada -->
+      <nav aria-label="Navegación principal por perfil">
+        <ul class="nav-lista">
+          <li><a href="index.html" class="nav-enlace activo" aria-current="page">Estudiantes</a></li>
+          <li><a href="pantalla2.html" class="nav-enlace">Profesionales</a></li>
+          <li><a href="pantalla3.html" class="nav-enlace">Accesible</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenedor-ancho contenido-principal layout-dos-columnas">
+    <!-- ARQUITECTURA DE INFORMACIÓN: Opciones organizadas en panel lateral -->
+    <aside class="panel-filtros" aria-labelledby="titulo-filtros">
+      <h2 id="titulo-filtros" class="titulo-seccion">Filtros</h2>
+
+      <form id="form-filtros" class="formulario-filtros">
+        <!-- USABILIDAD: Reconocer antes que recordar (etiqueta visible asociada) -->
+        <div class="campo-grupo">
+          <label for="filtro-area" class="etiqueta-campo">Área o carrera</label>
+          <select id="filtro-area" name="area" class="control-entrada">
+            <option value="todas">Todas las áreas</option>
+            <option value="tecnologia">Tecnología y Sistemas</option>
+            <option value="marketing">Marketing y Comunicación</option>
+            <option value="administracion">Administración y Negocios</option>
+          </select>
+        </div>
+
+        <fieldset class="grupo-opciones">
+          <legend class="etiqueta-campo">Modalidad</legend>
+          <label class="opcion-check">
+            <input type="checkbox" name="modalidad" value="Remoto">
+            <span>Remoto</span>
+          </label>
+          <label class="opcion-check">
+            <input type="checkbox" name="modalidad" value="Presencial">
+            <span>Presencial</span>
+          </label>
+          <label class="opcion-check">
+            <input type="checkbox" name="modalidad" value="Híbrido">
+            <span>Híbrido</span>
+          </label>
+        </fieldset>
+
+        <fieldset class="grupo-opciones">
+          <legend class="etiqueta-campo">Experiencia</legend>
+          <label class="opcion-check">
+            <input type="checkbox" name="experiencia" value="Sin experiencia">
+            <span>Sin experiencia</span>
+          </label>
+          <label class="opcion-check">
+            <input type="checkbox" name="experiencia" value="1 a 2 años">
+            <span>1 a 2 años</span>
+          </label>
+        </fieldset>
+
+        <!-- CONSTANCIA: Botón secundario con borde azul y fondo blanco -->
+        <button type="submit" class="btn btn-secundario btn-bloque">Aplicar filtros</button>
+
+        <div class="enlace-preferencias-contenedor">
+          <a href="#bloque-ia-estudiantes" id="enlace-mis-preferencias" class="enlace-accion">Mis preferencias</a>
+        </div>
+      </form>
+    </aside>
+
+    <!-- ZONA PRINCIPAL -->
+    <section class="zona-ofertas" aria-labelledby="titulo-principal-p1">
+      <!-- ARQUITECTURA DE INFORMACIÓN: Navegación enfocada (ruta de navegación) -->
+      <nav aria-label="Ruta de navegación" class="ruta-navegacion">
+        <span>Inicio &gt; Ofertas</span>
+      </nav>
+
+      <h1 id="titulo-principal-p1" class="titulo-pagina">Oportunidades para estudiantes y recién egresados</h1>
+
+      <!-- Buscador grande -->
+      <form id="form-busqueda-p1" class="buscador-principal" role="search">
+        <div class="buscador-campo">
+          <label for="input-busqueda-p1" class="etiqueta-campo">Buscar puesto, capacitación o empresa</label>
+          <input
+            type="search"
+            id="input-busqueda-p1"
+            class="control-entrada control-grande"
+            placeholder="Ej. Desarrollo web, marketing, prácticas..."
+          >
+        </div>
+        <!-- CONSTANCIA: Botón principal naranja -->
+        <button type="submit" class="btn btn-principal btn-grande">Buscar</button>
+      </form>
+
+      <!-- DISEÑO INCLUSIVO (Agregar valor) + CONSTANCIA (Componente de IA estándar) -->
+      <section id="bloque-ia-estudiantes" class="caja-ia" aria-labelledby="titulo-ia-p1">
+        <div class="caja-ia-cabecera">
+          <span class="etiqueta-ia" aria-label="Sugerencia generada por Inteligencia Artificial">IA</span>
+          <h2 id="titulo-ia-p1" class="titulo-ia">Asistente para tu primera postulación</h2>
+        </div>
+        <p class="texto-ia">
+          Seleccionamos vacantes compatibles con tu perfil académico y sin barreras de experiencia previa.
+        </p>
+
+        <div class="acciones-ia">
+          <button type="button" id="btn-porque-recomiendan" class="btn btn-secundario" aria-expanded="false" aria-controls="panel-explicacion-ia">
+            ¿Por qué me recomiendan?
+          </button>
+          <button type="button" id="btn-ajustar-preferencias" class="btn btn-secundario" aria-expanded="false" aria-controls="panel-preferencias-ia">
+            Ajustar preferencias
+          </button>
+        </div>
+
+        <!-- ARQUITECTURA DE INFORMACIÓN: Divulgación progresiva -->
+        <div id="panel-explicacion-ia" class="panel-desplegable oculto" role="region" aria-live="polite">
+          <p>
+            <strong>Criterio de recomendación:</strong> Estas ofertas aceptan estudiantes de últimos ciclos o recién egresados, ofrecen mentoría inicial y coinciden con tu disponibilidad horaria.
+          </p>
+        </div>
+
+        <div id="panel-preferencias-ia" class="panel-desplegable oculto" role="region">
+          <p class="etiqueta-campo">Selecciona tus áreas de interés:</p>
+          <div class="lista-intereses">
+            <label class="opcion-check">
+              <input type="checkbox" checked>
+              <span>Desarrollo Web y Software</span>
+            </label>
+            <label class="opcion-check">
+              <input type="checkbox" checked>
+              <span>Marketing Digital y Contenidos</span>
+            </label>
+            <label class="opcion-check">
+              <input type="checkbox">
+              <span>Gestión y Análisis de Operaciones</span>
+            </label>
+            <label class="opcion-check">
+              <input type="checkbox">
+              <span>Capacitaciones con certificado</span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mensaje cuando los filtros no arrojan coincidencias -->
+      <div id="mensaje-sin-resultados" class="alerta-info oculto" role="status">
+        No se encontraron ofertas con los filtros seleccionados. Prueba marcando otras modalidades.
+      </div>
+
+      <!-- LISTADO DE 3 TARJETAS DE OFERTAS RECOMENDADAS -->
+      <div id="lista-ofertas-p1" class="lista-tarjetas">
+        <!-- Tarjeta 1 -->
+        <article
+          class="tarjeta-oferta"
+          data-area="tecnologia"
+          data-modalidad="Remoto"
+          data-experiencia="Sin experiencia"
+        >
+          <div class="tarjeta-cabecera">
+            <div>
+              <span class="insignia-recomendado">Recomendado para ti</span>
+              <h3 class="tarjeta-titulo">Practicante de Desarrollo Web Frontend</h3>
+              <p class="tarjeta-empresa">Innovación Digital S.A.C.</p>
+            </div>
+            <span class="etiqueta-modalidad">Remoto</span>
+          </div>
+
+          <ul class="tarjeta-detalles">
+            <li><strong>Salario:</strong> S/ 1,400 mensuales + mentoría técnica</li>
+            <li><strong>Modalidad:</strong> Remoto</li>
+            <li><strong>Experiencia:</strong> Sin experiencia</li>
+          </ul>
+
+          <!-- DISEÑO DE INTERACCIÓN: Autonomía y Constancia en acciones -->
+          <div class="tarjeta-acciones">
+            <button type="button" class="btn btn-secundario btn-guardar" aria-pressed="false">Guardar</button>
+            <button type="button" class="btn btn-principal btn-postular">POSTULAR</button>
+            <a href="#descartar" class="enlace-descartar" role="button">No me interesa</a>
+          </div>
+
+          <!-- USABILIDAD: Visibilidad del estado del sistema -->
+          <div class="mensaje-postulacion oculto" role="status" aria-live="polite"></div>
+        </article>
+
+        <!-- Tarjeta 2 -->
+        <article
+          class="tarjeta-oferta"
+          data-area="marketing"
+          data-modalidad="Híbrido"
+          data-experiencia="Sin experiencia"
+        >
+          <div class="tarjeta-cabecera">
+            <div>
+              <span class="insignia-recomendado">Recomendado para ti</span>
+              <h3 class="tarjeta-titulo">Asistente de Marketing Digital Junior</h3>
+              <p class="tarjeta-empresa">Impulso Creativo Estudio</p>
+            </div>
+            <span class="etiqueta-modalidad">Híbrido</span>
+          </div>
+
+          <ul class="tarjeta-detalles">
+            <li><strong>Salario:</strong> S/ 1,600 mensuales + capacitación certificada</li>
+            <li><strong>Modalidad:</strong> Híbrido</li>
+            <li><strong>Experiencia:</strong> Sin experiencia</li>
+          </ul>
+
+          <div class="tarjeta-acciones">
+            <button type="button" class="btn btn-secundario btn-guardar" aria-pressed="false">Guardar</button>
+            <button type="button" class="btn btn-principal btn-postular">POSTULAR</button>
+            <a href="#descartar" class="enlace-descartar" role="button">No me interesa</a>
+          </div>
+
+          <div class="mensaje-postulacion oculto" role="status" aria-live="polite"></div>
+        </article>
+
+        <!-- Tarjeta 3 -->
+        <article
+          class="tarjeta-oferta"
+          data-area="administracion"
+          data-modalidad="Presencial"
+          data-experiencia="1 a 2 años"
+        >
+          <div class="tarjeta-cabecera">
+            <div>
+              <span class="insignia-recomendado">Recomendado para ti</span>
+              <h3 class="tarjeta-titulo">Analista Junior de Operaciones</h3>
+              <p class="tarjeta-empresa">Logística del Sur Perú</p>
+            </div>
+            <span class="etiqueta-modalidad">Presencial</span>
+          </div>
+
+          <ul class="tarjeta-detalles">
+            <li><strong>Salario:</strong> S/ 2,100 mensuales + planilla completa</li>
+            <li><strong>Modalidad:</strong> Presencial</li>
+            <li><strong>Experiencia:</strong> 1 a 2 años</li>
+          </ul>
+
+          <div class="tarjeta-acciones">
+            <button type="button" class="btn btn-secundario btn-guardar" aria-pressed="false">Guardar</button>
+            <button type="button" class="btn btn-principal btn-postular">POSTULAR</button>
+            <a href="#descartar" class="enlace-descartar" role="button">No me interesa</a>
+          </div>
+
+          <div class="mensaje-postulacion oculto" role="status" aria-live="polite"></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- CONSTANCIA: Pie de página común a las 3 páginas -->
+  <footer class="pie-pagina">
+    <div class="contenedor-ancho pie-contenido">
+      <p>
+        <a href="#privacidad">Privacidad</a> ·
+        <a href="#terminos">Términos</a> ·
+        <a href="#contacto">Contacto</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

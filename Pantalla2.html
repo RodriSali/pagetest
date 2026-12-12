@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conecta Empleo · Profesionales con Experiencia</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- =====================================================================
+       PRINCIPIOS DE HCI APLICADOS EN ESTA PÁGINA (Pantalla 2: Profesionales)
+       - Arquitectura de información:
+         * Opciones: tabla comparativa estructurada en 5 criterios clave.
+         * Divulgación progresiva: explicación del 82 % de compatibilidad bajo demanda.
+       - Usabilidad:
+         * Visibilidad del estado del sistema: contador "Comparar ofertas (3 de 3)" y barra "Etapa 2 de 4".
+         * Reconocer antes que recordar: indicadores visuales ✓ en verde y ! en rojo en el verificador.
+         * Prevención de errores: advertencia clara sobre certificación faltante antes de postular.
+       - Diseño inclusivo:
+         * Agregar valor: herramientas de decisión rápida y transparencia en requisitos.
+       - Diseño de interacción:
+         * Autonomía: "Tú decides si postulas", quitar columnas del comparador o desactivar sugerencias de IA.
+         * Constancia: estructura de navegación y estilos coherentes con el resto de la plataforma.
+       ===================================================================== -->
+
+  <!-- CONSTANCIA: Barra superior común -->
+  <header class="barra-superior">
+    <div class="contenedor-ancho barra-contenido">
+      <a href="index.html" class="logo" aria-label="Conecta Empleo - Ir al inicio">
+        <span aria-hidden="true">💼</span> Conecta Empleo
+      </a>
+      <nav aria-label="Navegación principal por perfil">
+        <ul class="nav-lista">
+          <li><a href="index.html" class="nav-enlace">Estudiantes</a></li>
+          <li><a href="pantalla2.html" class="nav-enlace activo" aria-current="page">Profesionales</a></li>
+          <li><a href="pantalla3.html" class="nav-enlace">Accesible</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenedor-ancho contenido-principal layout-profesionales">
+    <!-- COLUMNA PRINCIPAL IZQUIERDA -->
+    <div class="columna-principal-p2">
+      <!-- SECCIÓN 1: TABLA COMPARATIVA -->
+      <section class="bloque-card" aria-labelledby="titulo-comparar">
+        <div class="cabecera-comparador">
+          <!-- USABILIDAD: Visibilidad del estado del sistema -->
+          <h1 id="titulo-comparar" class="titulo-pagina">
+            Comparar ofertas (<span id="contador-ofertas">3</span> de 3)
+          </h1>
+          <div class="control-quitar-oferta">
+            <span>Quitar una oferta:</span>
+            <button type="button" id="btn-quitar-columna" class="btn btn-secundario">
+              Quitar oferta
+            </button>
+          </div>
+        </div>
+
+        <p id="mensaje-comparador" class="texto-secundario oculto" role="status"></p>
+
+        <!-- ARQUITECTURA DE INFORMACIÓN: Opciones organizadas por atributos -->
+        <div class="tabla-responsiva">
+          <table id="tabla-comparativa" class="tabla-comparacion">
+            <thead>
+              <tr>
+                <th scope="col">Criterio</th>
+                <th scope="col" data-col="1">Líder de Proyectos TI</th>
+                <th scope="col" data-col="2">Especialista Senior de Producto</th>
+                <th scope="col" data-col="3">Coordinador de Operaciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Salario</th>
+                <td data-col="1">S/ 6,500 mensuales</td>
+                <td data-col="2">S/ 7,200 mensuales</td>
+                <td data-col="3">S/ 5,800 mensuales</td>
+              </tr>
+              <tr>
+                <th scope="row">Modalidad</th>
+                <td data-col="1">Híbrido (2 días oficina)</td>
+                <td data-col="2">Remoto</td>
+                <td data-col="3">Presencial</td>
+              </tr>
+              <tr>
+                <th scope="row">Ubicación</th>
+                <td data-col="1">San Isidro, Lima</td>
+                <td data-col="2">Todo el Perú</td>
+                <td data-col="3">Miraflores, Lima</td>
+              </tr>
+              <tr>
+                <th scope="row">Beneficios</th>
+                <td data-col="1">EPS 100 %, bono anual, mentoría ejecutiva</td>
+                <td data-col="2">Horario flexible, presupuesto capacitación</td>
+                <td data-col="3">Seguro privado, movilidad, utilidades</td>
+              </tr>
+              <tr>
+                <th scope="row">Crecimiento</th>
+                <td data-col="1">Línea a Gerencia de Tecnología</td>
+                <td data-col="2">Línea a Head of Product</td>
+                <td data-col="3">Línea a Subgerencia Regional</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 2: VERIFICADOR DE REQUISITOS -->
+      <section class="bloque-card" aria-labelledby="titulo-verificador">
+        <h2 id="titulo-verificador" class="titulo-seccion">
+          Verificador de requisitos · Líder de Proyectos TI
+        </h2>
+
+        <!-- USABILIDAD: Reconocer antes que recordar y Prevención de errores -->
+        <ul class="lista-requisitos">
+          <li class="requisito-item cumple">
+            <span class="icono-estado verde" aria-hidden="true">✓</span>
+            <span>Experiencia mínima de 3 años liderando equipos multidisciplinarios.</span>
+          </li>
+          <li class="requisito-item cumple">
+            <span class="icono-estado verde" aria-hidden="true">✓</span>
+            <span>Dominio comprobado de metodologías ágiles (Scrum y Kanban).</span>
+          </li>
+          <li class="requisito-item falta">
+            <span class="icono-estado rojo" aria-hidden="true">!</span>
+            <span><strong>Falta: certificación PMP</strong></span>
+          </li>
+        </ul>
+
+        <!-- DISEÑO DE INTERACCIÓN: Autonomía del usuario -->
+        <p class="texto-decision">
+          <strong>Cumples 2 de 3 requisitos. Tú decides si postulas.</strong>
+        </p>
+
+        <div class="grupo-botones-verificador">
+          <button type="button" id="btn-editar-perfil" class="btn btn-secundario">Editar mi perfil</button>
+          <button type="button" id="btn-postular-todos-modos" class="btn btn-secundario">Postular de todos modos</button>
+          <button type="button" id="btn-postular-p2" class="btn btn-principal">POSTULAR</button>
+        </div>
+
+        <div id="estado-verificador" class="mensaje-postulacion oculto" role="status" aria-live="polite"></div>
+      </section>
+    </div>
+
+    <!-- PANEL DERECHO -->
+    <aside class="columna-lateral-p2" aria-label="Seguimiento y compatibilidad">
+      <!-- PANEL DERECHO: SEGUIMIENTO -->
+      <section class="bloque-card" aria-labelledby="titulo-seguimiento">
+        <h2 id="titulo-seguimiento" class="titulo-seccion">Seguimiento</h2>
+
+        <!-- USABILIDAD: Visibilidad del estado del sistema -->
+        <div class="progreso-contenedor">
+          <div class="progreso-etiqueta">
+            <span>Progreso de postulación</span>
+            <strong>Etapa 2 de 4</strong>
+          </div>
+          <div
+            class="barra-progreso-fondo"
+            role="progressbar"
+            aria-valuenow="2"
+            aria-valuemin="1"
+            aria-valuemax="4"
+            aria-label="Etapa 2 de 4 completada"
+          >
+            <div class="barra-progreso-relleno" style="width: 50%;"></div>
+          </div>
+        </div>
+
+        <ol class="linea-etapas">
+          <li class="etapa completada">
+            <span class="etapa-marca" aria-hidden="true">✓</span>
+            <div>
+              <strong>Recibida</strong>
+              <span class="etapa-detalle">Completada</span>
+            </div>
+          </li>
+          <li class="etapa completada">
+            <span class="etapa-marca" aria-hidden="true">✓</span>
+            <div>
+              <strong>En revisión</strong>
+              <span class="etapa-detalle">Completada</span>
+            </div>
+          </li>
+          <li class="etapa pendiente">
+            <span class="etapa-marca" aria-hidden="true">3</span>
+            <div>
+              <strong>Entrevista</strong>
+              <span class="etapa-detalle">Pendiente</span>
+            </div>
+          </li>
+          <li class="etapa pendiente">
+            <span class="etapa-marca" aria-hidden="true">4</span>
+            <div>
+              <strong>Resultado</strong>
+              <span class="etapa-detalle">Pendiente</span>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- RECUADRO DE IA: COMPATIBILIDAD -->
+      <section id="caja-ia-compatibilidad" class="caja-ia" aria-labelledby="titulo-ia-p2">
+        <div class="caja-ia-cabecera">
+          <span class="etiqueta-ia" aria-label="Análisis de Inteligencia Artificial">IA</span>
+          <h2 id="titulo-ia-p2" class="titulo-ia">Compatibilidad</h2>
+        </div>
+
+        <p class="porcentaje-compatibilidad">Tu perfil: <strong>82 %</strong></p>
+
+        <div class="sectores-compatibles">
+          <p class="etiqueta-campo">Sectores compatibles sugeridos:</p>
+          <ul class="lista-sectores">
+            <li>Tecnología y Desarrollo de Software</li>
+            <li>Banca Digital y Fintech</li>
+            <li>Consultoría de Transformación Empresarial</li>
+          </ul>
+        </div>
+
+        <div class="acciones-ia-columna">
+          <button
+            type="button"
+            id="btn-porque-porcentaje"
+            class="btn btn-secundario btn-bloque"
+            aria-expanded="false"
+            aria-controls="explicacion-porcentaje"
+          >
+            ¿Por qué este %?
+          </button>
+
+          <!-- ARQUITECTURA DE INFORMACIÓN: Divulgación progresiva -->
+          <div id="explicacion-porcentaje" class="panel-desplegable oculto" role="region">
+            <p>
+              Tu experiencia de 4 años en gestión ágil aporta un 55 % y tus habilidades técnicas un 27 %. Obtener la certificación PMP elevaría tu afinidad al 96 %.
+            </p>
+          </div>
+
+          <!-- DISEÑO DE INTERACCIÓN: Autonomía (permite desactivar sugerencias de IA) -->
+          <button type="button" id="btn-desactivar-ia" class="btn btn-secundario btn-bloque">
+            Desactivar sugerencias
+          </button>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <!-- CONSTANCIA: Pie de página común -->
+  <footer class="pie-pagina">
+    <div class="contenedor-ancho pie-contenido">
+      <p>
+        <a href="#privacidad">Privacidad</a> ·
+        <a href="#terminos">Términos</a> ·
+        <a href="#contacto">Contacto</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

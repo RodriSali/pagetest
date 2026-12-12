@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conecta Empleo · Modo Accesible</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="pagina-accesible">
+  <!-- =====================================================================
+       PRINCIPIOS DE HCI APLICADOS EN ESTA PÁGINA (Pantalla 3: Accesible)
+       - Diseño inclusivo:
+         * Prioriza el contenido: flujo lineal en una columna, sin paneles laterales distractores.
+         * Agregar valor: controles de tamaño de texto (A-, A, A+), alto contraste y síntesis de voz.
+         * Considera la situación del usuario: botones con altura mínima de 48px, bordes marcados,
+           búsqueda por voz simulada ("MICRÓFONO") y recordatorio con aviso sonoro.
+       - Diseño de interacción:
+         * Simplicidad: pasos guiados uno a la vez (buscar/hablar -> confirmar -> postular).
+         * Constancia: mantiene la barra superior, el pie de página y el estilo visual de IA.
+       - Usabilidad:
+         * Prevención de errores: confirmación explícita ("SÍ, BUSCAR" / "CORREGIR") tras usar el micrófono.
+         * Visibilidad del estado del sistema: estado "ACTIVA/INACTIVA" de lectura y confirmación sonora.
+       ===================================================================== -->
+
+  <!-- CONSTANCIA: Barra superior común -->
+  <header class="barra-superior">
+    <div class="contenedor-ancho barra-contenido">
+      <a href="index.html" class="logo" aria-label="Conecta Empleo - Ir al inicio">
+        <span aria-hidden="true">💼</span> Conecta Empleo
+      </a>
+      <nav aria-label="Navegación principal por perfil">
+        <ul class="nav-lista">
+          <li><a href="index.html" class="nav-enlace">Estudiantes</a></li>
+          <li><a href="pantalla2.html" class="nav-enlace">Profesionales</a></li>
+          <li><a href="pantalla3.html" class="nav-enlace activo" aria-current="page">Accesible</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenedor-ancho contenido-principal layout-accesible">
+    <!-- DISEÑO INCLUSIVO: Barra de accesibilidad adaptable -->
+    <section class="barra-accesibilidad" aria-label="Controles de accesibilidad">
+      <div class="grupo-tamano-texto" role="group" aria-label="Tamaño de texto">
+        <button type="button" id="btn-texto-menos" class="btn btn-secundario btn-accesible" aria-label="Reducir tamaño de texto">A-</button>
+        <button type="button" id="btn-texto-normal" class="btn btn-secundario btn-accesible" aria-label="Tamaño de texto normal">A</button>
+        <button type="button" id="btn-texto-mas" class="btn btn-secundario btn-accesible" aria-label="Aumentar tamaño de texto">A+</button>
+      </div>
+
+      <button type="button" id="btn-alto-contraste" class="btn btn-secundario btn-accesible" aria-pressed="false">
+        Alto contraste
+      </button>
+
+      <button type="button" id="btn-lectura-estado" class="btn btn-secundario btn-accesible" aria-pressed="false">
+        Lectura en voz alta: INACTIVA
+      </button>
+    </section>
+
+    <!-- DISEÑO INCLUSIVO: Prioriza el contenido con título grande y flujo simple -->
+    <section class="bloque-busqueda-accesible" aria-labelledby="titulo-accesible">
+      <h1 id="titulo-accesible" class="titulo-muy-grande">¿Qué empleo buscas?</h1>
+
+      <form id="form-accesible" class="formulario-accesible">
+        <label for="campo-busqueda-accesible" class="etiqueta-grande">
+          Escribe el puesto o pulsa el botón naranja para hablar:
+        </label>
+        <div class="fila-busqueda-accesible">
+          <input
+            type="text"
+            id="campo-busqueda-accesible"
+            class="control-entrada input-muy-grande"
+            placeholder="Ejemplo: Trabajo de ventas en Lima"
+          >
+          <button type="button" id="btn-microfono" class="btn btn-principal btn-accesible btn-microfono">
+            <span aria-hidden="true">🎤</span> MICRÓFONO
+          </button>
+        </div>
+      </form>
+
+      <!-- RECUADRO DE IA: CONFIRMACIÓN DE VOZ -->
+      <section id="caja-ia-voz" class="caja-ia oculto" aria-live="polite" aria-labelledby="titulo-ia-voz">
+        <div class="caja-ia-cabecera">
+          <span class="etiqueta-ia" aria-label="Reconocimiento de voz por Inteligencia Artificial">IA</span>
+          <h2 id="titulo-ia-voz" class="titulo-ia">Confirmación de búsqueda por voz</h2>
+        </div>
+
+        <p class="texto-voz-entendido">
+          Entendí: <strong>'Trabajo de ventas en Lima'</strong>
+        </p>
+
+        <!-- USABILIDAD: Prevención de errores antes de ejecutar la búsqueda -->
+        <div class="acciones-voz">
+          <button type="button" id="btn-si-buscar" class="btn btn-principal btn-accesible">
+            SÍ, BUSCAR
+          </button>
+          <button type="button" id="btn-corregir" class="btn btn-secundario btn-accesible">
+            CORREGIR
+          </button>
+        </div>
+      </section>
+    </section>
+
+    <!-- TARJETA DE RESULTADO GRANDE (visible al pulsar SÍ, BUSCAR) -->
+    <section id="resultado-accesible" class="tarjeta-oferta tarjeta-accesible oculto" aria-labelledby="titulo-oferta-accesible" aria-live="polite">
+      <div class="tarjeta-cabecera">
+        <div>
+          <span class="texto-vence-rojo">Vence en 2 días</span>
+          <h2 id="titulo-oferta-accesible" class="titulo-resultado-grande">Asistente de ventas</h2>
+          <p class="empresa-grande">Comercial Andina S.A.C. · Lima</p>
+        </div>
+      </div>
+
+      <p class="salario-grande">
+        <strong>Salario:</strong> S/ 1,600 mensuales + comisiones
+      </p>
+
+      <div class="acciones-resultado-accesible">
+        <button type="button" id="btn-leer-oferta" class="btn btn-secundario btn-accesible">
+          <span aria-hidden="true">🔊</span> Leer en voz alta
+        </button>
+        <button type="button" id="btn-guardar-accesible" class="btn btn-secundario btn-accesible" aria-pressed="false">
+          GUARDAR
+        </button>
+        <button type="button" id="btn-postular-accesible" class="btn btn-principal btn-accesible">
+          POSTULAR
+        </button>
+      </div>
+
+      <div id="mensaje-resultado-accesible" class="mensaje-postulacion oculto" role="status"></div>
+    </section>
+
+    <!-- RECUADRO DE RECORDATORIO -->
+    <section class="bloque-recordatorio" aria-labelledby="titulo-recordatorio">
+      <h2 id="titulo-recordatorio" class="titulo-seccion">Recordatorio de fecha límite</h2>
+      <p class="texto-recordatorio">
+        <strong>'Asistente de ventas' vence el 14/12</strong>
+      </p>
+
+      <div class="acciones-recordatorio">
+        <button type="button" id="btn-aviso-sonoro" class="btn btn-secundario btn-accesible">
+          <span aria-hidden="true">🔔</span> Activar aviso sonoro
+        </button>
+        <button type="button" id="btn-recordar-correo" class="btn btn-secundario btn-accesible">
+          <span aria-hidden="true">✉️</span> Recordar por correo
+        </button>
+      </div>
+
+      <div id="mensaje-recordatorio" class="mensaje-postulacion oculto" role="status" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <!-- CONSTANCIA: Pie de página común -->
+  <footer class="pie-pagina">
+    <div class="contenedor-ancho pie-contenido">
+      <p>
+        <a href="#privacidad">Privacidad</a> ·
+        <a href="#terminos">Términos</a> ·
+        <a href="#contacto">Contacto</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
